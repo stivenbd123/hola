@@ -1,0 +1,33 @@
+<h1>Login Stiven</h1>
+
+<form id="miFormulario">
+    <input name="email" type="text" placeholder="Email" value="stiven@test.com">
+    <input name="password" type="password" placeholder="Pass" value="12345">
+    <button type="button" id="btn">Enviar</button>
+</form>
+
+<script> 
+// @ts-nocheck
+    const form = document.getElementById("miFormulario");
+
+    document.getElementById("btn").onclick = () => {
+        
+        const datos = Object.fromEntries(new FormData(form));
+
+        fetch('http://127.0.0.1:8000/api/login'), {
+            method: "POST",
+            headers: { "Content-Type" : "Application/json" },
+            body: JSON.stringify(datos)
+        }
+
+        .them(response=>response.json())
+        .them(data => {
+            if(data.token){
+                localStorage.setItem('token', data.token)
+                window.location.href;'l='
+            }
+        })
+
+    }
+
+</script>
